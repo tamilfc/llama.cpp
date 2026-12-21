@@ -27,6 +27,119 @@
             "type": "shell",
             "command": "docker run --rm -p 8080:8080 -v C:\\Users\\Tamil.Arasu\\AppData\\Local\\Docpack\\models:/models llama.cpp:cpu -m /models/gemma-4-E2B-it-GGUF/gemma-4-E2B-it-Q4_0.gguf",            
             "problemMatcher": []
+        },
+        {
+            "label": "CMake vs18 Configure",
+            "type": "shell",
+            "command": "call \"C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Auxiliary\\Build\\vcvars64.bat\" && cmake -B build -DGGML_VULKAN=ON -DCMAKE_BUILD_TYPE=Release",
+            "options": {
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": ["/c"]
+                }
+            }
+        },
+        {
+            "label": "CMake vs18 Build",
+            "type": "shell",
+            "command": "call \"C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Auxiliary\\Build\\vcvars64.bat\" && cmake --build build --config Release",
+            "dependsOn": "CMake Configure",
+            "options": {
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": ["/c"]
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+		{
+            "label": "CMake vs18 Release Build",
+            "type": "shell",
+            "command": "call \"C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Auxiliary\\Build\\vcvars64.bat\" && cmake -B build -DGGML_VULKAN=ON -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release",
+            "options": {
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": ["/c"]
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake vs18 CUDA Release Build",
+            "type": "shell",
+            "command": "call \"C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Auxiliary\\Build\\vcvars64.bat\" && cmake -B build-cuda -T cuda=\"C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.4\" -DGGML_CUDA=ON -DCMAKE_BUILD_TYPE=Release && cmake --build build-cuda --config Release",
+            "options": {
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": [
+                        "/c"
+                    ]
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Run llama-server",
+            "type": "shell",
+            "command": "cd build-cpu\\bin\\Release && llama-server -m \"C:\\Users\\Tamil.Arasu\\AppData\\Local\\Docpack\\models\\unsloth-gemma-4-E2B-it-GGUF\\gemma-4-E2B-it-UD-Q4_K_XL.gguf\" -c 15000 -t 12 -ngl 999 --port 4000 --ui-mcp-proxy --alias \"Echo\" --ui-config-file \"C:\\Users\\Tamil.Arasu\\AppData\\Local\\Docpack\\models\\unsloth-gemma-4-E2B-it-GGUF\\ui.json\"",
+            "options": {
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": ["/c"]
+                }
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "Build UI",
+            "type": "shell",
+            "command": "C:\\node-v24\\npm.cmd",
+            "args": [
+                "run",
+                "build"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}\\ui\\apps\\chat"
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "CMake vs18 CPU Release Build",
+            "dependsOn": "Build UI",
+            "type": "shell",
+            "command": "call \"C:\\Program Files (x86)\\Microsoft Visual Studio\\18\\BuildTools\\VC\\Auxiliary\\Build\\vcvars64.bat\" && cmake -S . -B build-cpu -DGGML_CUDA=OFF -DGGML_VULKAN=OFF -DCMAKE_BUILD_TYPE=Release && cmake --build build-cpu --config Release",
+            "options": {
+                "shell": {
+                    "executable": "cmd.exe",
+                    "args": [
+                        "/c"
+                    ]
+                }
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": false
+            },
+            "problemMatcher": []
         }
     ]
 }
